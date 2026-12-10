@@ -1,25 +1,30 @@
 # Maybe Panic
 
-A Kodi 21+ repository for testing **Plex Uno** (`script.plexmod-uno`), a renamed fork of
+A Kodi 21+ repository for **Una** (`script.una`), a Kodi client for Plex Media Server reworked from
 [PlexMod for Kodi](https://github.com/pannal/plex-for-kodi) that installs alongside the stock add-on, together with its
-Plextuary skins:
+skins - and for **Plex Uno** (`script.plexmod-uno`), the earlier name of the same add-on, and its skins:
 
 | Add-on | For |
 | --- | --- |
+| `script.una` (Una) | everything |
+| `skin.una` (Una) | most devices |
+| `skin.una.ce` (Una CoreELEC) | CoreELEC |
+| `skin.una.cpm` (Una CE Custom Builds) | CoreELEC custom builds (U3k, avdvplus, p3i, CPM) |
 | `script.plexmod-uno` (Plex Uno) | everything |
 | `skin.plextuary-uno` (Plextuary Uno) | most devices |
 | `skin.plextuaryce-uno` (Plextuary CoreELEC Uno) | CoreELEC |
 | `skin.plextuarycpm-uno` (Plextuary CE Custom Builds Uno) | CoreELEC custom builds (U3k, avdvplus, p3i, CPM) |
 
 The skins are pannal's Plextuary builds from [Don't Panic](https://github.com/pannal/dontpanickodi), plus `font8`,
-the Inter 4 fonts and a wrapping notification layout.
+the Inter 4 fonts and a wrapping notification layout. The Una skins are the same skins under Una's names; Una accepts
+Plex Uno's skins too, so moving from Plex Uno needs no new skin.
 
 As in Don't Panic, each Kodi version gets its own feed, and the repository add-on picks the right one:
 
 | Kodi | Feed | Skins |
 | --- | --- | --- |
-| 21 (Omega) | `zips/` | all three, 0.1.x |
-| 22 (Piers) | `piers/zips/` | `skin.plextuary-uno` 22.x: Kodi 22's Estuary with Plextuary's changes merged in |
+| 21 (Omega) | `zips/` | the Una skins, 21.x; Plex Uno's, 0.1.x |
+| 22 (Piers) | `piers/zips/` | `skin.una` and `skin.plextuary-uno` 22.x: Kodi 22's Estuary with Plextuary's changes merged in |
 
 The CoreELEC skins join the Kodi 22 feed once CoreELEC has Kodi 22 builds.
 
