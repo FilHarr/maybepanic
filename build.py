@@ -2,15 +2,15 @@
 """
 Builds the Maybe Panic repository for Kodi 21+.
 
-    python build.py [--una PATH] [--uno PATH]
+    python build.py [--una PATH]
 
 One feed per Kodi version, as in Don't Panic: the repository add-on's <dir> entries send Kodi 21 to
 zips/ and Kodi 22 to piers/zips/. Each feed's skins come from its own source folder (addons/ and
 piers/addons/), under the same add-on IDs but their own version lines (Kodi 22's start at 22.0.0).
 
-Zips every add-on in a feed's source folder into its zips/<id>/<id>-<version>.zip, plus Una and Plex Uno
-from their git checkouts (--una, --uno: the committed HEAD, not the working tree) into zips/. The
-repository add-on, Una and Plex Uno are the same in every feed: their zips in zips/ are copied into the
+Zips every add-on in a feed's source folder into its zips/<id>/<id>-<version>.zip, plus Una from its git
+checkout (--una: the committed HEAD, not the working tree) into zips/. The repository add-on and Una are the
+same in every feed: their zips in zips/ are copied into the
 other feeds as they are. Then each feed's addons.xml and its .md5 are rewritten from every zip there - so older versions
 stay listed, and installable, until their zips are deleted.
 
@@ -35,13 +35,13 @@ ZIPS = os.path.join(ROOT, 'zips')
 FEEDS = [(ADDONS, ZIPS),
          (os.path.join(ROOT, 'piers', 'addons'), os.path.join(ROOT, 'piers', 'zips'))]
 # the same in every feed
-SHARED = ('repository.maybepanic', 'script.una', 'script.plexmod-uno')
+SHARED = ('repository.maybepanic', 'script.una')
 
 # never shipped, wherever they turn up
 SKIP_NAMES = {'.git', '.gitignore', '.gitattributes', '.github', '.idea', '.vscode', '__pycache__',
               '.pytest_cache', 'Thumbs.db', '.DS_Store'}
 SKIP_SUFFIXES = ('.pyc', '.pyo')
-# Una's and Plex Uno's development-only files
+# Una's development-only files
 UNO_SKIP_TOP = {'tests', 'docs', 'pytest.ini'}
 
 
@@ -215,7 +215,6 @@ def write_site():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--una', metavar='PATH', help="Una's git checkout (script.una)")
-    parser.add_argument('--uno', metavar='PATH', help="Plex Uno's git checkout (script.plexmod-uno)")
     args = parser.parse_args()
 
     for i, (addons, zips) in enumerate(FEEDS):
@@ -231,9 +230,6 @@ def main():
         if i == 0 and args.una:
             print(os.path.basename(os.path.normpath(args.una)))
             build(git_files(args.una), zips, require_id='script.una')
-        if i == 0 and args.uno:
-            print(os.path.basename(os.path.normpath(args.uno)))
-            build(git_files(args.uno), zips, require_id='script.plexmod-uno')
         if i:
             mirror_shared(ZIPS, zips)
         write_index(zips)

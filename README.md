@@ -2,7 +2,8 @@
 
 A Kodi 21+ repository for **Una** (`script.una`), a Kodi client for Plex Media Server reworked from
 [PlexMod for Kodi](https://github.com/pannal/plex-for-kodi) that installs alongside the stock add-on, together with its
-skins - and for **Plex Uno** (`script.plexmod-uno`), the earlier name of the same add-on, and its skins:
+skins, and Plex Uno's skins for those who have them. Una was called Plex Uno (`script.plexmod-uno`) before 1.0.0,
+which isn't published any more: those who have it keep it, and Una takes over its settings and sign-in.
 
 | Add-on | For |
 | --- | --- |
@@ -10,7 +11,6 @@ skins - and for **Plex Uno** (`script.plexmod-uno`), the earlier name of the sam
 | `skin.una` (Una) | most devices |
 | `skin.una.ce` (Una CoreELEC) | CoreELEC |
 | `skin.una.cpm` (Una CE Custom Builds) | CoreELEC custom builds (U3k, avdvplus, p3i, CPM) |
-| `script.plexmod-uno` (Plex Uno) | everything |
 | `skin.plextuary-uno` (Plextuary Uno) | most devices |
 | `skin.plextuaryce-uno` (Plextuary CoreELEC Uno) | CoreELEC |
 | `skin.plextuarycpm-uno` (Plextuary CE Custom Builds Uno) | CoreELEC custom builds (U3k, avdvplus, p3i, CPM) |
@@ -66,6 +66,5 @@ A version that's already published is never rebuilt, so bump an add-on's version
 a change to it. Older versions stay listed (Kodi can roll back to them) until their zips are deleted.
 
 `addons/` holds the sources of the Kodi 21 skins and the repository add-on, `piers/addons/` those of the Kodi 22 skins.
-Una, Plex Uno and the repository add-on are the same in both feeds: `build.py` copies their zips from `zips/` into
-`piers/zips/`. Una's source lives in its own repository. Plex Uno's last version is 0.4.4; its zips stay, so its users
-keep what they have.
+Una and the repository add-on are the same in both feeds: `build.py` copies their zips from `zips/` into
+`piers/zips/`. Una's source lives in its own repository.
