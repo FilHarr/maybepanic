@@ -30,31 +30,42 @@ The CoreELEC skins join the Kodi 22 feed once CoreELEC has Kodi 22 builds.
 
 ## Installing
 
-In Kodi:
+The same steps, for people installing it, are at [una.daftegg.uk](https://una.daftegg.uk).
+
+First the repository:
 
 1. *Settings → System → Add-ons*: turn on *Unknown sources*
-2. *Settings → File manager → Add source*: select *&lt;None&gt;*, enter `https://pm4k.daftegg.uk`, OK, name it
-   *maybepanic*, OK
-3. *Add-ons → Add-on browser* (the open box icon) *→ Install from zip file → maybepanic*: the `repository.maybepanic`
-   zip
-4. *Add-on browser → Install from repository → Maybe Panic*: Plex Uno and the Plextuary Uno skin for the device
+2. *Settings → File manager → Add source*: select *&lt;None&gt;* (not *Browse*), enter `https://una.daftegg.uk`, OK, name
+   it *una*, OK
+3. *Settings → Add-ons → Install from zip file*: scroll down to *una*, open it and choose the `repository.maybepanic` zip
 
-Or download the repository zip from [pm4k.daftegg.uk](https://pm4k.daftegg.uk) and install it from a local folder.
-Plex Uno and the skins then update from the repository.
+Then Una:
+
+4. *Settings → Add-ons → Install from repository → Maybe Panic → Video add-ons → Una → Install*
+5. Open Una. It offers the Una skin for the device: *Install and switch*, then *Yes* to keep the change
+6. Sign in to Plex with the QR code or the code on screen
+
+Or download the repository zip from [una.daftegg.uk](https://una.daftegg.uk) and install it from a local folder in step
+3. Una and its skins then update from the repository.
+
+The first time it runs, Una takes the settings and sign-in of Plex Uno where that's been run on the device, or else
+PM4K's settings without its sign-in. With Plex Uno, the repository is already there: start at step 4.
 
 ## Publishing
 
 ```
-python build.py --uno <path to the script.plexmod-uno checkout>
+python build.py --una <path to the script.una checkout>
 git add -A && git commit && git push
 ```
 
-`build.py` zips `addons/*` and Plex Uno's committed `HEAD` into `zips/` and `piers/addons/*` into `piers/zips/`,
-rewrites each feed's `addons.xml` and its `.md5`, and puts the newest repository zip and an `index.html` linking it at
-the root, which GitHub Pages serves (see `CNAME`).
+`build.py` zips `addons/*` and Una's committed `HEAD` into `zips/` and `piers/addons/*` into `piers/zips/`,
+rewrites each feed's `addons.xml` and its `.md5`, and puts the newest repository zip and the landing page linking it at
+the root, which GitHub Pages serves as pm4k.daftegg.uk (see `CNAME`); una.daftegg.uk redirects there. The landing page's
+source is `site/index.html`: edit that, not the `index.html` built from it.
 A version that's already published is never rebuilt, so bump an add-on's version in its `addon.xml` before publishing
 a change to it. Older versions stay listed (Kodi can roll back to them) until their zips are deleted.
 
 `addons/` holds the sources of the Kodi 21 skins and the repository add-on, `piers/addons/` those of the Kodi 22 skins.
-Plex Uno and the repository add-on are the same in both feeds: `build.py` copies their zips from `zips/` into
-`piers/zips/`. Plex Uno's source lives in its own repository.
+Una, Plex Uno and the repository add-on are the same in both feeds: `build.py` copies their zips from `zips/` into
+`piers/zips/`. Una's source lives in its own repository. Plex Uno's last version is 0.4.4; its zips stay, so its users
+keep what they have.
