@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.maybepanic" name="Maybe Panic" version="0.3.0" provider-name="FilHarr">
+<addon id="repository.maybepanic" name="Maybe Panic" version="0.3.1" provider-name="FilHarr">
     <extension point="xbmc.addon.repository" name="Maybe Panic Kodi Repo">
         <dir minversion="20.90.0" maxversion="21.9.9">
             <info compressed="false">https://raw.githubusercontent.com/FilHarr/maybepanic/main/zips/addons.xml</info>
@@ -14,7 +14,7 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary>maybepanic</summary>
-        <description>Test builds of Plex Uno (script.plexmod-uno) and its Plextuary Uno skins, from FilHarr's fork of PlexMod for Kodi</description>
+        <description>Una, a Kodi client for Plex Media Server, and its skins. Plex Uno, Una's earlier version, and its skins are here too</description>
         <disclaimer></disclaimer>
         <platform>all</platform>
         <assets>
