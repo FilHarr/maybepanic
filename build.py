@@ -187,30 +187,15 @@ def write_index(zips):
 
 
 REPO_ID = 'repository.maybepanic'
-PAGE = '''<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maybe Panic</title>
-<style>
-body {{ margin: 0; padding: 48px 16px; background: #1a232d; color: #e6e9ec; font: 16px/1.5 sans-serif; text-align: center; }}
-a {{ display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 6px; background: #e5a00d; color: #1a232d; font-weight: bold; text-decoration: none; }}
-</style>
-</head>
-<body>
-<h1>Maybe Panic</h1>
-<p>Kodi 21+ repository for Una and its skins, and Plex Uno</p>
-<a href="{zip}">{zip}</a>
-</body>
-</html>
-'''
+# the landing page, with the newest repository zip's name for __ZIP__
+PAGE = os.path.join(ROOT, 'site', 'index.html')
 
 
 def write_site():
     """
     The GitHub Pages root: the newest repository zip, and a page linking it. Added as a file source in Kodi,
-    the page lists the zip for "Install from zip file", as pm4k.eu does for Don't Panic.
+    the page lists the zip for "Install from zip file", as pm4k.eu does for Don't Panic: Kodi takes a page's links as
+    its files, but only those whose text is the file's name, so that link's has to be.
     """
     folder = os.path.join(ZIPS, REPO_ID)
     newest = max((n for n in os.listdir(folder) if n.endswith('.zip')),
@@ -220,8 +205,10 @@ def write_site():
             os.remove(os.path.join(ROOT, name))
     with open(os.path.join(folder, newest), 'rb') as src, open(os.path.join(ROOT, newest), 'wb') as dst:
         dst.write(src.read())
+    with open(PAGE, encoding='utf-8') as f:
+        page = f.read()
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(PAGE.format(zip=newest))
+        f.write(page.replace('__ZIP__', newest))
     print('index.html: {}'.format(newest))
 
 

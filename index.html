@@ -1,17 +1,105 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maybe Panic</title>
+<title>Install Una</title>
+<meta name="description" content="How to install Una, a Kodi add-on for Plex Media Server, from the Maybe Panic repository.">
 <style>
-body { margin: 0; padding: 48px 16px; background: #1a232d; color: #e6e9ec; font: 16px/1.5 sans-serif; text-align: center; }
-a { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 6px; background: #e5a00d; color: #1a232d; font-weight: bold; text-decoration: none; }
+/* one column, read on a phone beside the TV: the address to type in Kodi is the one big thing on the page */
+:root {
+  --bg: #f6f7fa; --fg: #171a22; --muted: #596075; --line: #dadee8; --blue: #2c5be6; --panel: #e9edf8;
+  --text: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, "Roboto Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111319; --fg: #f1f2f5; --muted: #a3a9ba; --line: #2a2f3c; --blue: #86a6ff; --panel: #1b202c; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--text); }
+main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
+.logo { display: block; width: 132px; height: auto; }
+h1 { margin: 36px 0 12px; font-size: 34px; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 52px 0 24px; font-size: 22px; line-height: 1.25; }
+h3 { margin: 0; font-size: 18px; line-height: 1.4; }
+p { margin: 8px 0 0; }
+.lead, .note { color: var(--muted); }
+ol { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; counter-reset: step var(--from, 0); }
+li { display: grid; grid-template-columns: 40px minmax(0, 1fr); counter-increment: step; }
+li::before { content: counter(step); color: var(--blue); font-size: 18px; line-height: 1.4; font-weight: 700; }
+.path { display: flex; flex-wrap: wrap; column-gap: 8px; margin-top: 4px; color: var(--blue); font-weight: 600; }
+.path span + span::before { content: "›"; margin-right: 8px; color: var(--muted); font-weight: 400; }
+.address { margin-top: 14px; padding: 16px 18px; border-radius: 8px; background: var(--panel); font: 600 clamp(17px, 5vw, 24px)/1.3 var(--mono); overflow-wrap: anywhere; user-select: all; }
+footer { display: grid; gap: 28px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+a { color: var(--blue); overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 </style>
 </head>
 <body>
-<h1>Maybe Panic</h1>
-<p>Kodi 21+ repository for Plex Uno and the Plextuary Uno skins</p>
-<a href="repository.maybepanic-0.3.0.zip">repository.maybepanic-0.3.0.zip</a>
+<main>
+<header>
+<svg class="logo" viewBox="1 11 372 150" role="img" aria-label="Una"><defs><linearGradient id="play" gradientUnits="userSpaceOnUse" x1="50" y1="48" x2="74" y2="76"><stop offset="0" stop-color="#F2C46B"/><stop offset=".35" stop-color="#7FD69A"/><stop offset=".7" stop-color="#6CC3F2"/><stop offset="1" stop-color="#B994F0"/></linearGradient></defs><g transform="translate(0 -8) scale(1.80435) translate(-14 -14)"><path d="M26 36V62a34 34 0 0 0 68 0V36" fill="none" stroke="#4F7CFF" stroke-width="14" stroke-linecap="round"/><path d="M52 50 72 62 52 74Z" fill="url(#play)" stroke="url(#play)" stroke-width="4" stroke-linejoin="round"/></g><path d="M182.04 149.71V64.4H203.37V75.58H206.46Q208.53 71.11 214.2 67.07Q219.88 63.02 231.4 63.02Q241.38 63.02 248.86 67.58Q256.34 72.14 260.47 80.14Q264.6 88.14 264.6 98.8V149.71H242.93V100.52Q242.93 90.89 238.2 86.07Q233.47 81.26 224.7 81.26Q214.72 81.26 209.22 87.88Q203.71 94.5 203.71 106.37V149.71ZM307.6 152.12Q298.48 152.12 291.26 148.94Q284.04 145.76 279.82 139.65Q275.61 133.54 275.61 124.77Q275.61 116.0 279.82 110.07Q284.04 104.13 291.52 101.12Q299.0 98.11 308.63 98.11H332.02V93.3Q332.02 87.28 328.24 83.41Q324.46 79.54 316.2 79.54Q308.12 79.54 304.16 83.23Q300.2 86.93 299.0 92.78L279.05 86.07Q281.11 79.54 285.67 74.12Q290.23 68.7 297.88 65.35Q305.54 61.99 316.54 61.99Q333.4 61.99 343.2 70.42Q353.01 78.85 353.01 94.84V126.66Q353.01 131.82 357.82 131.82H364.7V149.71H350.26Q343.89 149.71 339.76 146.62Q335.64 143.52 335.64 138.36V138.19H332.37Q331.68 140.25 329.27 143.61Q326.86 146.96 321.7 149.54Q316.54 152.12 307.6 152.12ZM311.38 134.58Q320.5 134.58 326.26 129.5Q332.02 124.43 332.02 116.0V114.28H310.18Q304.16 114.28 300.72 116.86Q297.28 119.44 297.28 124.08Q297.28 128.73 300.89 131.65Q304.5 134.58 311.38 134.58Z" fill="currentColor"/></svg>
+<h1>Install Una on Kodi</h1>
+<p class="lead">Una is an unofficial Kodi add-on for Plex Media Server. It comes from the Maybe Panic repository, which also keeps it up to date. You need Kodi 21 or newer and a Plex account.</p>
+</header>
+
+<section>
+<h2>First, install the repository</h2>
+<ol>
+<li><div>
+<h3>Let Kodi install add-ons from other places</h3>
+<p class="path"><span>Settings</span><span>System</span><span>Add-ons</span></p>
+<p>Turn on <b>Unknown sources</b> and answer <b>Yes</b> to the warning. Settings is the cog on Kodi's home screen.</p>
+</div></li>
+<li><div>
+<h3>Add this site as a source</h3>
+<p class="path"><span>Settings</span><span>File manager</span><span>Add source</span></p>
+<p>Select <b>&lt;None&gt;</b>, not <b>Browse</b>. Type this address and press <b>OK</b>:</p>
+<p class="address">https://una.daftegg.uk</p>
+<p>Name it <b>una</b>, then press <b>OK</b> again.</p>
+</div></li>
+<li><div>
+<h3>Install the repository</h3>
+<p class="path"><span>Settings</span><span>Add-ons</span><span>Install from zip file</span></p>
+<p>Kodi lists the places it can look: scroll through them until you find <b>una</b> and open it. Choose the <b>repository.maybepanic</b> zip, then wait for Kodi to say it's installed.</p>
+</div></li>
+</ol>
+</section>
+
+<section>
+<h2>Then install Una</h2>
+<ol style="--from: 3">
+<li><div>
+<h3>Install the add-on</h3>
+<p class="path"><span>Settings</span><span>Add-ons</span><span>Install from repository</span><span>Maybe Panic</span><span>Video add-ons</span><span>Una</span></p>
+<p>Choose <b>Install</b>. If Kodi lists other add-ons that Una needs, press <b>OK</b>.</p>
+</div></li>
+<li><div>
+<h3>Open Una and install its skin</h3>
+<p class="path"><span>Add-ons</span><span>Una</span></p>
+<p>The first time it opens, Una offers the right skin for your device. Choose <b>Install and switch</b>, then <b>Yes</b> when Kodi asks whether to keep the change.</p>
+<p class="note">The skin changes how all of Kodi looks. Una runs without it, but text and layouts can look wrong.</p>
+</div></li>
+<li><div>
+<h3>Sign in to Plex</h3>
+<p>Scan the QR code with your phone, or go to <b>plex.tv/link</b> and enter the code on your TV.</p>
+</div></li>
+</ol>
+</section>
+
+<footer>
+<div>
+<h3>Coming from Plex Uno or PM4K?</h3>
+<p>Una brings your settings over the first time it runs. If you've used both, it takes them from Plex Uno.</p>
+<p><b>Plex Uno:</b> your sign-in comes over too. You already have the repository, so start at step 4, and you can keep your Plex Uno skin.</p>
+<p><b>PM4K (PlexMod for Kodi):</b> you'll need to sign in again.</p>
+</div>
+<div>
+<h3>Can't add the source?</h3>
+<p>Download the repository zip, copy it to your device, and choose it in step 3 instead.</p>
+<p><a href="repository.maybepanic-0.3.0.zip">repository.maybepanic-0.3.0.zip</a></p>
+</div>
+</footer>
+</main>
 </body>
 </html>
