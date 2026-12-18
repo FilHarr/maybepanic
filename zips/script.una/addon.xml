@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="script.una"
        name="Una"
-       version="1.0.0"
+       version="1.0.1"
        provider-name="FilHarr (based on PM4K by pannal)">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -32,6 +32,10 @@
         <website>https://una.daftegg.uk</website>
         <platform>all</platform>
         <news>
+1.0.1 - the sidebar and tabs
+- The sidebar opens over the screen rather than pushing it aside
+- Season and library tabs share one look; season tabs fit their names, for any number of seasons
+
 1.0.0 - Plex Uno is now Una
 - Una follows on from Plex Uno: your settings and sign-in come across on its first run, and Plex Uno's skins keep working
 - One item menu everywhere, in Plex's order, with Watch From, Rate, Add to Playlist/Collection, File info and Manage (Change Artwork, Edit Metadata, Fix Match, Delete and more)
